@@ -3,7 +3,7 @@ class Solution {
         int[] nums = new int[n];
         Arrays.fill(nums, 1);
         for(int i=2; i<n; i++){
-            if(nums[i] != 1)
+            if(nums[i] == 0)
                 continue;
             for(int j=2*i; j<n; j=j+i){
                 if(j % i == 0){
