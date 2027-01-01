@@ -5,7 +5,7 @@ class Solution {
         for(int i=2; i < n; i++){
             if(arr[i] == 1){
                 for(int j=2*i; j < n; j=j+i){
-                    if(arr[j] % arr[i] == 0){
+                    if(j % i == 0){
                         arr[j] = 0;
                     } 
                 }    
