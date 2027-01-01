@@ -1,18 +1,15 @@
 class Solution {
     public List<List<Integer>> subsets(int[] nums) {
         List<List<Integer>> ans = new ArrayList<>();
-        f(0, new ArrayList<>(), nums, ans);
-        return ans;
-    }
-
-    public void f(int i, List<Integer> sub, int[] nums, List<List<Integer>> ans){
-        if(i == nums.length){
-            ans.add(new ArrayList<>(sub));
-            return;
+        int n = nums.length;
+        for(int i=0; i < (1<<n); i++){
+            List<Integer> list = new ArrayList<>();
+            for(int j=0; j<n; j++){
+                if((i & (1<<j)) != 0)
+                    list.add(nums[j]);
+            }
+            ans.add(list);
         }
-        sub.add(nums[i]);
-        f(i+1, sub, nums, ans);
-        sub.remove(sub.size()-1);
-        f(i+1, sub, nums, ans);
+        return ans;
     }
 }
